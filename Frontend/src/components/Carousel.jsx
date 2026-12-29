@@ -72,25 +72,29 @@ export default function HeroBanner() {
         if (e.key === "ArrowLeft") go(-1);
         if (e.key === "ArrowRight") go(1);
       }}
-      className="relative grid overflow-hidden rounded-2xl bg-stone-200 mb-10 mx-20 "
+      className="relative mx-auto mb-10 grid w-full overflow-hidden rounded-2xl bg-stone-200 sm:w-[calc(100%-4rem)] md:w-[calc(100%-6rem)] xl:w-[calc(100%-10rem)] min-[2560px]:w-[80%] min-[1400px]:max-w-[1700px]"
     >
       {slides.map((s, i) => (
         <div
           key={s.title}
           aria-hidden={i !== active}
-          className={`flex min-h-[420px] items-center bg-cover bg-center transition-all duration-700 [grid-area:1/1] md:min-h-[550px] ${i === active ? "visible opacity-100" : "invisible opacity-0"}`}
+          className={`flex min-h-[420px] items-center bg-cover bg-center transition-all duration-700 [grid-area:1/1] md:min-h-[550px] min-[2560px]:min-h-[1000px] ${i === active ? "visible opacity-100" : "invisible opacity-0"}`}
           style={{ backgroundImage: `url(${s.image})` }}
         >
-          <div className="px-16 md:px-36">
-            <p className="text-2xl font-medium text-teal-700">{s.eyebrow}</p>
-            <h2 className="mt-3 text-4xl font-bold text-black md:text-5xl">
+          <div className="px-8 sm:px-16 md:px-36 min-[2560px]:px-64">
+            <p className="text-2xl font-medium text-teal-700 min-[2560px]:text-5xl">
+              {s.eyebrow}
+            </p>
+            <h2 className="mt-3 text-4xl font-bold text-black md:text-5xl min-[2560px]:text-8xl">
               {s.title}
             </h2>
-            <div className="mt-7 h-[3px] w-20 bg-teal-700" />
-            <p className="mt-12 text-xl text-black md:text-2xl">{s.text}</p>
+            <div className="mt-7 h-[3px] w-20 bg-teal-700 min-[2560px]:mt-12 min-[2560px]:h-1 min-[2560px]:w-32" />
+            <p className="mt-12 text-xl text-black md:text-2xl min-[2560px]:mt-16 min-[2560px]:text-4xl">
+              {s.text}
+            </p>
             <button
               type="button"
-              className="mt-7 flex items-center gap-2 rounded-xl bg-teal-700 px-10 py-4 text-lg font-semibold text-white transition hover:bg-teal-800"
+              className="mt-7 flex items-center gap-2 rounded-xl bg-teal-700 px-10 py-4 text-lg font-semibold text-white transition hover:bg-teal-800 min-[2560px]:mt-12 min-[2560px]:px-16 min-[2560px]:py-6 min-[2560px]:text-3xl"
             >
               Discover <Icon name="right" />
             </button>

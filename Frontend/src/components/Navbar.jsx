@@ -1,7 +1,24 @@
 import React, { useState } from "react";
 
-const Navbar = () => {
+const money = (amount) =>
+  amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const openFavorites = () => {
+    setIsMenuOpen(false);
+    setIsCartOpen(false);
+    setIsFavoritesOpen(true);
+  };
+
+  const openCart = () => {
+    setIsMenuOpen(false);
+    setIsFavoritesOpen(false);
+    setIsCartOpen(true);
+  };
 
   const categories = [
     "Bluetooth",
@@ -90,9 +107,23 @@ const Navbar = () => {
           {navItems.map((item) => (
             <div
               key={item.label}
+              onClick={
+                item.label === "Favourites"
+                  ? openFavorites
+                  : item.label === "My Cart"
+                    ? openCart
+                    : undefined
+              }
               className="hidden cursor-pointer flex-col items-center gap-1 text-gray-700 transition hover:text-teal-600 md:flex"
             >
-              <i className={`${item.icon} text-xl sm:text-2xl`}></i>
+              <span className="relative">
+                <i className={`${item.icon} text-xl sm:text-2xl`}></i>
+                {item.label === "Favourites" && favorites.length > 0 && (
+                  <span className="absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-600 px-1 text-[10px] font-bold text-white">
+                    {favorites.length}
+                  </span>
+                )}
+              </span>
 
               <p className="hidden text-xs font-medium sm:block">
                 {item.label}
@@ -191,6 +222,13 @@ const Navbar = () => {
             {navItems.map((item) => (
               <div
                 key={item.label}
+                onClick={
+                  item.label === "Favourites"
+                    ? openFavorites
+                    : item.label === "My Cart"
+                      ? openCart
+                      : undefined
+                }
                 className="flex cursor-pointer items-center gap-4 text-gray-700 transition hover:text-teal-600"
               >
                 <i className={`${item.icon} text-xl`}></i>
@@ -198,6 +236,132 @@ const Navbar = () => {
               </div>
             ))}
           </div>
+        </div>
+      </aside>
+
+      {/* Cart Sidebar */}
+      {isCartOpen && (
+        <div
+          onClick={() => setIsCartOpen(false)}
+          className="fixed inset-0 z-[60] bg-black/50"
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed right-0 top-0 z-[70] flex h-screen w-[85%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
+          isCartOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-label="Shopping cart"
+        aria-hidden={!isCartOpen}
+      >
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-5">
+          <h2 className="text-lg font-bold text-gray-800">My Cart</h2>
+          <button
+            onClick={() => setIsCartOpen(false)}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200"
+            aria-label="Close cart"
+          >
+            <i className="ri-close-line text-2xl"></i>
+          </button>
+        </div>
+        <div className="flex flex-1 flex-col items-center justify-center px-5 text-center">
+          <i className="ri-shopping-cart-line mb-3 text-4xl text-gray-300"></i>
+          <p className="text-sm text-gray-500">Your cart is currently empty.</p>
+        </div>
+        <div className="border-t border-gray-200 px-5 py-5">
+          <button
+            onClick={() => setIsCartOpen(false)}
+            className="w-full rounded-lg bg-teal-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-teal-700"
+          >
+            Return to Shop
+          </button>
+        </div>
+      </aside>
+
+      {/* Favorites Sidebar */}
+      {isFavoritesOpen && (
+        <div
+          onClick={() => setIsFavoritesOpen(false)}
+          className="fixed inset-0 z-[60] bg-black/50"
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed right-0 top-0 z-[70] flex h-screen w-[85%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
+          isFavoritesOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-label="Favorites"
+        aria-hidden={!isFavoritesOpen}
+      >
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-5">
+          <h2 className="text-lg font-bold text-gray-800">Favourites</h2>
+          <button
+            onClick={() => setIsFavoritesOpen(false)}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200"
+            aria-label="Close favourites"
+          >
+            <i className="ri-close-line text-2xl"></i>
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-5">
+          {favorites.length === 0 ? (
+            <p className="text-sm text-gray-500">
+              Your favourite products will appear here.
+            </p>
+          ) : (
+            <ul className="space-y-4">
+              {favorites.map((product) => (
+                <li
+                  key={product.id}
+                  className="flex gap-3 border-b border-gray-100 pb-4"
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="h-20 w-20 shrink-0 rounded-lg object-contain"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-gray-500">{product.category}</p>
+                    <h3 className="line-clamp-2 text-sm font-medium text-gray-800">
+                      {product.name}
+                    </h3>
+                    <div
+                      className="text-sm text-teal-700"
+                      role="img"
+                      aria-label="5 out of 5 stars"
+                    >
+                      ★★★★★
+                    </div>
+                    <p className="text-sm font-semibold text-gray-800">
+                      {product.oldPrice && (
+                        <del className="mr-1 font-normal text-gray-400">
+                          {money(product.oldPrice)}
+                        </del>
+                      )}
+                      {money(product.price)}
+                      {product.maxPrice && ` – ${money(product.maxPrice)}`}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveFavorite(product)}
+                    className="self-start text-gray-400 transition hover:text-red-600"
+                    aria-label={`Remove ${product.name} from favourites`}
+                  >
+                    <i className="ri-close-line text-xl"></i>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="mt-auto flex flex-col gap-3 px-5 pb-5">
+          <button className="w-full rounded-lg bg-teal-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-teal-700">
+            View Wishlist
+          </button>
+          <button className="w-full rounded-lg border border-teal-600 px-4 py-3 text-sm font-medium text-teal-600 transition hover:bg-teal-50">
+            All to Cart
+          </button>
         </div>
       </aside>
     </header>

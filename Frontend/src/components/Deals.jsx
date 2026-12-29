@@ -123,7 +123,7 @@ function Countdown({ endsAt }) {
 // Product Actions Component
 function ProductActions() {
   return (
-    <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center gap-3 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+    <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center gap-3 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 ">
       {actions.map((action) => (
         <button
           key={action.name}

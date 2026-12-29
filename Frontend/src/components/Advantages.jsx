@@ -109,19 +109,19 @@ const advantages = [
 
 export default function Advantages() {
   return (
-    <section className="px-20 py-8 mb-20">
-      <h2 className="mb-12 text-center text-3xl font-semibold text-black md:text-4xl">
+    <section className="mx-auto mb-20 w-full max-w-[1800px] px-6 py-8 sm:px-10 lg:px-20 2xl:px-12 min-[1560px]:px-38 min-[1560px]:py-10">
+      <h2 className="mb-12 text-center text-3xl font-semibold text-black md:text-4xl min-[2560px]:mb-16 min-[2560px]:text-6xl">
         Our Advantages
       </h2>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 min-[2560px]:gap-10">
         {advantages.map(({ label, icon }) => (
           <li
             key={label}
-            className="flex items-center gap-6 rounded-xl bg-neutral-100 px-8 py-4 text-lg text-neutral-900 transition hover:-translate-y-0.5 hover:shadow-md"
+            className="flex items-center gap-6 rounded-xl bg-neutral-100 px-8 py-4 text-lg text-neutral-900 transition hover:-translate-y-0.5 hover:shadow-md min-[2560px]:gap-8 min-[2560px]:px-10 min-[2560px]:py-8 min-[2560px]:text-2xl"
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-6 w-6 shrink-0 fill-current text-teal-700"
+              className="h-6 w-6 shrink-0 fill-current text-teal-700 min-[2560px]:h-10 min-[2560px]:w-10"
               aria-hidden="true"
             >
               {icon}

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "./components/Navbar";
 import Department from "./components/Department";
 import Header from "./components/Header";
@@ -11,13 +11,23 @@ import CategoryShowcase from "./components/RecentlyLaunched";
 import MegaMarket from "./components/Elementor";
 
 const App = () => {
+  const [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = (product) => {
+    setFavorites((currentFavorites) =>
+      currentFavorites.some((favorite) => favorite.id === product.id)
+        ? currentFavorites.filter((favorite) => favorite.id !== product.id)
+        : [...currentFavorites, product],
+    );
+  };
+
   return (
     <div>
-      <Navbar />
+      <Navbar favorites={favorites} onRemoveFavorite={toggleFavorite} />
       <Department />
       <Header />
       <Popular />
-      <NewArrivals />
+      <NewArrivals favorites={favorites} onToggleFavorite={toggleFavorite} />
       <HeroBanner />
       <Advantages />
       <DealsSection />
