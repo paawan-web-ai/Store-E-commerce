@@ -89,7 +89,7 @@ const Header = () => {
       </div>
 
       <div className=" flex justify-center flex-wrap gap-2 px-2  mx-auto">
-        <div className="flex items-center md:w-65 w-[500px] gap-3 bg-white py-3 px-5  rounded">
+        <div className="flex items-center md:w-65 w-[300px] gap-3 bg-white py-3 px-5  rounded">
           <i className="ri-discount-percent-fill text-2xl"></i>
           <p className="w-50">
             Log in{" "}
@@ -98,19 +98,19 @@ const Header = () => {
             </span>
           </p>
         </div>
-        <div className=" flex items-center md:w-65 w-[500px] gap-3 bg-white py-3 px-5 rounded">
+        <div className=" flex items-center md:w-65 w-[300px] gap-3 bg-white py-3 px-5 rounded">
           <i className="ri-store-2-line text-2xl"></i>
           <p className="w-50">Open new stores in your city</p>
         </div>
-        <div className="hidden md:flex items-center md:w-65 w-[500px] gap-3 bg-white py-3 px-5 rounded">
+        <div className="hidden md:flex items-center md:w-65 w-[300px] gap-3 bg-white py-3 px-5 rounded">
           <i className=" ri-truck-line text-2xl"></i>
           <p className="w-50">Free fast express delivery with tracking</p>
         </div>
-        <div className="hidden md:flex  items-center md:w-65 w-[500px] gap-3 bg-white py-3 px-5 rounded">
+        <div className="hidden md:flex  items-center md:w-65 w-[300px] gap-3 bg-white py-3 px-5 rounded">
           <i className="ri-shield-check-line text-2xl"></i>
           <p className="w-50   ">Equipment loose and damage insurance</p>
         </div>
-        <div className="flex items-center md:w-65 w-[500px] gap-3 bg-white py-3 px-5 rounded">
+        <div className="flex items-center md:w-65 w-[300px] gap-3 bg-white py-3 px-5 rounded">
           <i className="ri-bank-card-line text-2xl"></i>
           <p className="w-50">Installment without overpayments</p>
         </div>
