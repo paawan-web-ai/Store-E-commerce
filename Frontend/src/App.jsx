@@ -10,6 +10,9 @@ import DealsSection from "./components/Deals";
 import CategoryShowcase from "./components/RecentlyLaunched";
 import PopularBrands from "./components/Brands";
 import MegaMarket from "./components/Elementor";
+import ArticleCarousel from "./components/Articles";
+import Newsletter from "./components/YourMail";
+import Footer from "./components/Footer";
 
 const App = () => {
   const [favorites, setFavorites] = useState([]);
@@ -35,6 +38,9 @@ const App = () => {
       <CategoryShowcase />
       <PopularBrands />
       <MegaMarket />
+      <ArticleCarousel />
+      <Newsletter />
+      <Footer />
     </div>
   );
 };

@@ -1,54 +1,62 @@
 import mega1 from "../assets/images/mega1.jpeg";
+import popular5 from "../assets/images/popular5.jpeg";
+import popular3 from "../assets/images/popular3.jpeg";
+import popular2 from "../assets/images/popular2.jpeg";
+import a1 from "../assets/images/a1.jpg";
+import a6 from "../assets/images/a6.jpg";
+import a5 from "../assets/images/a5.jpg";
+import a4 from "../assets/images/a4.jpg";
+import a3 from "../assets/images/a3.jpg";
 
 const products = [
   {
     name: "Google Nest Audio",
-    image: "/products/nest-audio.jpg",
+    image: popular5,
     price: 99,
     rating: 3.5,
   },
   {
     name: "Nest X Yale Smart Lock",
-    image: "/products/yale-lock.jpg",
+    image: popular3,
     price: 279,
     rating: 3,
   },
   {
     name: "Ring Stick Up Cam Battery",
-    image: "/products/stick-up-cam.jpg",
+    image: popular2,
     price: 130,
     rating: 5,
     oldPrice: 159.99,
   },
   {
     name: "Ring Wi-Fi Video Doorbell",
-    image: "/products/nest.jpg",
+    image: a1,
     price: 2770,
     rating: 5,
   },
   {
     name: "Tesla – Universal Wall Connector",
-    image: "/products/headphones.jpg",
+    image: a6,
     price: 2770,
     rating: 5,
   },
   {
     name: "iPhone 14",
-    image: "/products/iphone-14.jpg",
+    image: a5,
     price: 450,
     rating: 5,
     maxPrice: 650,
   },
   {
     name: "Arlo Spotlight Camera Security",
-    image: "/products/doorbell.jpg",
+    image: a4,
     price: 2500,
     rating: 5,
     oldPrice: 2770,
   },
   {
     name: "Apple iPhone 15 Pro Max 256GB",
-    image: "/products/macbook-top.jpg",
+    image: a3,
     price: 1345,
     rating: 5,
     maxPrice: 1945,
@@ -100,7 +108,7 @@ function ProductCard({ product }) {
   return (
     <article className="group flex flex-col bg-white p-5 min-[2560px]:p-10 min-[3840px]:p-14">
       {/* Product Image */}
-      <div className="relative flex h-64 items-center justify-center min-[2560px]:h-96 min-[3840px]:h-[28rem]">
+      <div className="relative flex h-64 items-center justify-center min-[2560px]:h-96 min-[3840px]:h-[28rem] ">
         <img
           src={product.image}
           alt={product.name}
