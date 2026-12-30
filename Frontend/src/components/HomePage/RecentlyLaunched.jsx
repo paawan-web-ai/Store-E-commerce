@@ -1,12 +1,12 @@
-import deal2 from "../assets/images/deal2.jpg";
-import r1 from "../assets/images/recently launched/r1.jpeg";
-import r2 from "../assets/images/recently launched/r2.jpg";
-import r3 from "../assets/images/recently launched/r3.jpg";
-import r4 from "../assets/images/recently launched/r4.jpg";
-import r6 from "../assets/images/recently launched/r6.jpg";
-import r7 from "../assets/images/recently launched/r7.jpg";
-import r8 from "../assets/images/recently launched/r8.jpg";
-import r9 from "../assets/images/recently launched/r9.jpg";
+import deal2 from "../../assets/images/deal2.jpg";
+import r1 from "../../assets/images/recently launched/r1.jpeg";
+import r2 from "../../assets/images/recently launched/r2.jpg";
+import r3 from "../../assets/images/recently launched/r3.jpg";
+import r4 from "../../assets/images/recently launched/r4.jpg";
+import r6 from "../../assets/images/recently launched/r6.jpg";
+import r7 from "../../assets/images/recently launched/r7.jpg";
+import r8 from "../../assets/images/recently launched/r8.jpg";
+import r9 from "../../assets/images/recently launched/r9.jpg";
 const products = [
   { name: "HomePod", image: r2, price: 299, rating: 5 },
   {

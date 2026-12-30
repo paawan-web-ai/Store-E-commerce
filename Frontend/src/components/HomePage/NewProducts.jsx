@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
-import a1 from "../assets/images/a1.jpg";
-import a2 from "../assets/images/a2.jpg";
-import a3 from "../assets/images/a3.jpg";
-import a4 from "../assets/images/a4.jpg";
-import a5 from "../assets/images/a5.jpg";
-import a6 from "../assets/images/a6.jpg";
+import a1 from "../../assets/images/a1.jpg";
+import a2 from "../../assets/images/a2.jpg";
+import a3 from "../../assets/images/a3.jpg";
+import a4 from "../../assets/images/a4.jpg";
+import a5 from "../../assets/images/a5.jpg";
+import a6 from "../../assets/images/a6.jpg";
 // Put your images in public/products/
 const products = [
   {

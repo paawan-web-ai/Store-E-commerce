@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import popular1 from "../assets/images/popular1.jpeg";
-import popular2 from "../assets/images/popular2.jpeg";
-import popular3 from "../assets/images/popular3.jpeg";
-import popular4 from "../assets/images/popular4.jpeg";
-import popular5 from "../assets/images/popular5.jpeg";
-import popular6 from "../assets/images/popular6.jpeg";
+import popular1 from "../../assets/images/popular1.jpeg";
+import popular2 from "../../assets/images/popular2.jpeg";
+import popular3 from "../../assets/images/popular3.jpeg";
+import popular4 from "../../assets/images/popular4.jpeg";
+import popular5 from "../../assets/images/popular5.jpeg";
+import popular6 from "../../assets/images/popular6.jpeg";
 
 const products = [
   { id: 1, name: "Audio", product: "2 products", image: popular1 },

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import h1 from "../assets/images/h1.jpeg";
-import h2 from "../assets/images/h2.jpeg";
+import h1 from "../../assets/images/h1.jpeg";
+import h2 from "../../assets/images/h2.jpeg";
 // Slides 2 and 3 are placeholders. Put images in public/banners/
 const slides = [
   {

@@ -6,14 +6,14 @@ import {
   FaTelegram,
 } from "react-icons/fa6";
 
-import logo from "../assets/images/whitelogo.png";
+import logo from "../../assets/images/whitelogo.png";
 
-import visa from "../assets/images/payment/visa.webp";
-import master from "../assets/images/payment/master.png";
-import paypal from "../assets/images/payment/paypal.png";
-import upi from "../assets/images/payment/upi.webp";
-import apple from "../assets/images/payment/apple.webp";
-import google from "../assets/images/payment/google.png";
+import visa from "../../assets/images/payment/visa.webp";
+import master from "../../assets/images/payment/master.png";
+import paypal from "../../assets/images/payment/paypal.png";
+import upi from "../../assets/images/payment/upi.webp";
+import apple from "../../assets/images/payment/apple.webp";
+import google from "../../assets/images/payment/google.png";
 
 const columns = [
   {

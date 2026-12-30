@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import deal1 from "../assets/images/deal1.jpeg";
-import a2 from "../assets/images/a2.jpg";
-import a3 from "../assets/images/a2.jpg";
-import deal2 from "../assets/images/deal2.jpg";
+import deal1 from "../../assets/images/deal1.jpeg";
+import a2 from "../../assets/images/a2.jpg";
+import a3 from "../../assets/images/a2.jpg";
+import deal2 from "../../assets/images/deal2.jpg";
 
 const deals = [
   {

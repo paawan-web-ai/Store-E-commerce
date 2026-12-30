@@ -1,18 +1,18 @@
 import React, { useState } from "react";
-import Navbar from "./components/Navbar";
-import Department from "./components/Department";
-import Header from "./components/Header";
-import Popular from "./components/Popular";
-import NewArrivals from "./components/NewProducts";
-import HeroBanner from "./components/Carousel";
-import Advantages from "./components/Advantages";
-import DealsSection from "./components/Deals";
-import CategoryShowcase from "./components/RecentlyLaunched";
-import PopularBrands from "./components/Brands";
-import MegaMarket from "./components/Elementor";
-import ArticleCarousel from "./components/Articles";
-import Newsletter from "./components/YourMail";
-import Footer from "./components/Footer";
+import Navbar from "./components/HomePage/Navbar";
+import Department from "./components/HomePage/Department";
+import Header from "./components/HomePage/Header";
+import Popular from "./components/HomePage/Popular";
+import NewArrivals from "./components/HomePage/NewProducts";
+import HeroBanner from "./components/HomePage/Carousel";
+import Advantages from "./components/HomePage/Advantages";
+import DealsSection from "./components/HomePage/Deals";
+import CategoryShowcase from "./components/HomePage/RecentlyLaunched";
+import PopularBrands from "./components/HomePage/Brands";
+import MegaMarket from "./components/HomePage/Elementor";
+import ArticleCarousel from "./components/HomePage/Articles";
+import Newsletter from "./components/HomePage/YourMail";
+import Footer from "./components/HomePage/Footer";
 
 const App = () => {
   const [favorites, setFavorites] = useState([]);

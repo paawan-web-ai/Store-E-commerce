@@ -1,8 +1,8 @@
 import React from "react";
-import header1 from "../assets/images/header1.jpeg";
-import header2 from "../assets/images/header2.jpeg";
-import header3 from "../assets/images/header3.jpeg";
-import header4 from "../assets/images/header4.jpeg";
+import header1 from "../../assets/images/header1.jpeg";
+import header2 from "../../assets/images/header2.jpeg";
+import header3 from "../../assets/images/header3.jpeg";
+import header4 from "../../assets/images/header4.jpeg";
 
 const Header = () => {
   return (

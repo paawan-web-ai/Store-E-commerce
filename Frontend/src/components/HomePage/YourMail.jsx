@@ -1,6 +1,6 @@
 import { useState } from "react";
-import mail1 from "../assets/images/mail/mail1.jpeg";
-import mail2 from "../assets/images/mail/mail2.jpeg";
+import mail1 from "../../assets/images/mail/mail1.jpeg";
+import mail2 from "../../assets/images/mail/mail2.jpeg";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");

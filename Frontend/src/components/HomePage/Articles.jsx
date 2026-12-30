@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import a1 from "../assets/images/articles/a1.jpg";
-import a2 from "../assets/images/articles/a2.jpg";
-import a3 from "../assets/images/articles/a3.jpg";
-import a4 from "../assets/images/articles/a4.jpg";
-import a5 from "../assets/images/articles/a5.jpg";
+import a1 from "../../assets/images/articles/a1.jpg";
+import a2 from "../../assets/images/articles/a2.jpg";
+import a3 from "../../assets/images/articles/a3.jpg";
+import a4 from "../../assets/images/articles/a4.jpg";
+import a5 from "../../assets/images/articles/a5.jpg";
 
 const articles = [
   {

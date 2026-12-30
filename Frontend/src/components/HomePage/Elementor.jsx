@@ -1,12 +1,12 @@
-import mega1 from "../assets/images/mega1.jpeg";
-import popular5 from "../assets/images/popular5.jpeg";
-import popular3 from "../assets/images/popular3.jpeg";
-import popular2 from "../assets/images/popular2.jpeg";
-import a1 from "../assets/images/a1.jpg";
-import a6 from "../assets/images/a6.jpg";
-import a5 from "../assets/images/a5.jpg";
-import a4 from "../assets/images/a4.jpg";
-import a3 from "../assets/images/a3.jpg";
+import mega1 from "../../assets/images/mega1.jpeg";
+import popular5 from "../../assets/images/popular5.jpeg";
+import popular3 from "../../assets/images/popular3.jpeg";
+import popular2 from "../../assets/images/popular2.jpeg";
+import a1 from "../../assets/images/a1.jpg";
+import a6 from "../../assets/images/a6.jpg";
+import a5 from "../../assets/images/a5.jpg";
+import a4 from "../../assets/images/a4.jpg";
+import a3 from "../../assets/images/a3.jpg";
 
 const products = [
   {
