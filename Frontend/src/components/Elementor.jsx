@@ -1,4 +1,4 @@
-import React from "react";
+import mega1 from "../assets/images/mega1.jpeg";
 
 const products = [
   {
@@ -98,14 +98,14 @@ function Stars({ rating }) {
 // Product Card Component
 function ProductCard({ product }) {
   return (
-    <article className="group flex flex-col bg-white p-5">
+    <article className="group flex flex-col bg-white p-5 min-[2560px]:p-10 min-[3840px]:p-14">
       {/* Product Image */}
-      <div className="relative flex h-64 items-center justify-center">
+      <div className="relative flex h-64 items-center justify-center min-[2560px]:h-96 min-[3840px]:h-[28rem]">
         <img
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className="max-h-56 max-w-full object-contain"
+          className="max-h-56 max-w-full object-contain min-[2560px]:max-h-80 min-[3840px]:max-h-[24rem]"
         />
 
         {/* Product Actions */}
@@ -135,14 +135,14 @@ function ProductCard({ product }) {
       </div>
 
       {/* Product Details */}
-      <h3 className="mb-3 mt-4 text-lg font-medium leading-snug text-black">
+      <h3 className="mb-3 mt-4 text-lg font-medium leading-snug text-black min-[2560px]:mt-6 min-[2560px]:text-2xl min-[3840px]:mt-8 min-[3840px]:text-3xl">
         {product.name}
       </h3>
 
       <Stars rating={product.rating} />
 
       {/* Product Price */}
-      <p className="mt-2 text-lg text-gray-600">
+      <p className="mt-2 text-lg text-gray-600 min-[2560px]:mt-4 min-[2560px]:text-2xl min-[3840px]:mt-6 min-[3840px]:text-3xl">
         {product.oldPrice && (
           <del className="mr-2">{money(product.oldPrice)}</del>
         )}
@@ -160,8 +160,8 @@ function ProductCard({ product }) {
 // Main Component
 export default function MegaMarket() {
   return (
-    <section className="bg-white px-20 ">
-      <h2 className="mb-12 text-center text-3xl font-semibold text-black md:text-4xl">
+    <section className="mx-auto w-full max-w-[1900px] min-[3840px]:max-w-[1600px] bg-white px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 min-[2560px]:px-32 min-[3840px]:px-40">
+      <h2 className="mb-12 text-center text-3xl font-semibold text-black md:text-4xl min-[1560px]:mb-16 min-[2560px]:text-6xl min-[3840px]:mb-20 min-[3840px]:text-7xl">
         XStore Elementor Electronic Mega Market
       </h2>
 
@@ -175,20 +175,20 @@ export default function MegaMarket() {
 
         {/* Banner */}
         <div
-          className="flex min-h-[600px] flex-col items-center justify-end rounded-r-xl bg-stone-800 bg-cover bg-center p-10 text-center text-white"
-          style={{
-            backgroundImage: "url('/banners/portable.jpg')",
-          }}
+          className="flex min-h-[600px] flex-col items-center justify-end rounded-r-xl bg-stone-800 bg-cover bg-center p-10 text-center text-white min-[2560px]:min-h-[900px] min-[2560px]:p-16 min-[3840px]:min-h-[1200px] min-[3840px]:p-20"
+          style={{ backgroundImage: `url(${mega1})` }}
         >
-          <h3 className="text-4xl font-bold">Ultra Portable</h3>
+          <h3 className="text-4xl font-bold min-[2560px]:text-6xl min-[3840px]:text-7xl">
+            Ultra Portable
+          </h3>
 
-          <p className="mt-4 text-xl">
+          <p className="mt-4 text-xl min-[2560px]:text-3xl min-[3840px]:text-4xl">
             Vibrant Colors with Rugged Fabric Design
           </p>
 
           <button
             type="button"
-            className="mt-8 rounded-xl bg-teal-700 px-6 py-3 text-xl font-semibold transition hover:bg-teal-800"
+            className="mt-8 rounded-xl bg-teal-700 px-6 py-3 text-xl font-semibold transition hover:bg-teal-800 min-[2560px]:px-10 min-[2560px]:py-5 min-[2560px]:text-3xl min-[3840px]:mt-12 min-[3840px]:px-12 min-[3840px]:py-6 min-[3840px]:text-4xl"
           >
             Explore More
           </button>

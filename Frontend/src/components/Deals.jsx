@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
+import deal1 from "../assets/images/deal1.jpeg";
+import a2 from "../assets/images/a2.jpg";
+import a3 from "../assets/images/a2.jpg";
+import deal2 from "../assets/images/deal2.jpg";
 
 const deals = [
   {
     name: "Fujifilm INSTAX LINK WIDE",
-    image: "/products/instax.jpg",
+    image: deal2,
     oldPrice: 149.7,
     price: 130,
     available: 90,
@@ -12,7 +16,7 @@ const deals = [
   },
   {
     name: "Ring Stick Up Cam Battery",
-    image: "/products/stick-up-cam.jpg",
+    image: a2,
     oldPrice: 159.99,
     price: 130,
     available: 189,
@@ -21,7 +25,7 @@ const deals = [
   },
   {
     name: "HomePod",
-    image: "/products/homepod.jpg",
+    image: deal2,
     oldPrice: 299,
     price: 279,
     available: 45,
@@ -30,7 +34,7 @@ const deals = [
   },
   {
     name: "JBL Go 2",
-    image: "/products/jbl-go-2.jpg",
+    image: a3,
     oldPrice: 38.48,
     price: 29.99,
     available: 120,
@@ -147,7 +151,7 @@ function DealCard({ deal }) {
   const soldPercentage = total > 0 ? (sold / total) * 100 : 0;
 
   return (
-    <article className="group">
+    <article className="group ">
       <div className="relative flex h-72 items-center justify-center">
         <span className="absolute left-6 top-0 rounded-md border border-black bg-white px-3 py-1 text-sm">
           SALE!
@@ -257,7 +261,9 @@ function HeadphonesBanner() {
   return (
     <div
       className="flex min-h-80 flex-col items-start justify-center rounded-xl bg-stone-300 bg-cover bg-center px-10 sm:col-span-2 md:px-16"
-      style={{ backgroundImage: "url(/banners/headphones.jpg)" }}
+      style={{
+        backgroundImage: "url(/src/assets/images/deal1.jpeg)",
+      }}
     >
       <h3 className="text-4xl font-bold">Headphones</h3>
 
@@ -276,7 +282,7 @@ function HeadphonesBanner() {
 // Main Deals Section
 export default function DealsSection() {
   return (
-    <section className="grid gap-6 p-4 xl:grid-cols-2 mb-20 px-20">
+    <section className="mx-auto grid w-full max-w-screen-2xl gap-6 p-4 xl:grid-cols-2 mb-20 px-2 2xl:max-w-[1920px] 2xl:gap-10 2xl:px-24 [@media(min-width:2560px)]:max-w-[1920px] [@media(min-width:2560px)]:gap-12 [@media(min-width:43560px)]:px-32">
       <DealsOfTheDay />
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -285,13 +291,13 @@ export default function DealsSection() {
         <Tile
           title="Wireless Charger"
           text="Qi-Certified Fast Charging Pad"
-          image="/banners/charger.jpg"
+          image="/src/assets/images/deal3.jpeg"
         />
 
         <Tile
           title="Protection Cover"
           text="Premium Transparent Hybrid Soft"
-          image="/banners/cover.jpg"
+          image="/src/assets/images/deal4.jpeg"
         />
       </div>
     </section>

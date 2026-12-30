@@ -1,45 +1,54 @@
+import deal2 from "../assets/images/deal2.jpg";
+import r1 from "../assets/images/recently launched/r1.jpeg";
+import r2 from "../assets/images/recently launched/r2.jpg";
+import r3 from "../assets/images/recently launched/r3.jpg";
+import r4 from "../assets/images/recently launched/r4.jpg";
+import r6 from "../assets/images/recently launched/r6.jpg";
+import r7 from "../assets/images/recently launched/r7.jpg";
+import r8 from "../assets/images/recently launched/r8.jpg";
+import r9 from "../assets/images/recently launched/r9.jpg";
 const products = [
-  { name: "HomePod", image: "/products/homepod.jpg", price: 299, rating: 5 },
+  { name: "HomePod", image: r2, price: 299, rating: 5 },
   {
     name: "JBL Go 2",
-    image: "/products/jbl-go-2.jpg",
+    image: r3,
     price: 38.48,
     rating: 5,
   },
   {
     name: "NS-APMWH2",
-    image: "/products/air-purifier.jpg",
+    image: r4,
     price: 120,
     rating: 5,
   },
   {
     name: "Fujifilm INSTAX LINK WIDE",
-    image: "/products/instax.jpg",
+    image: deal2,
     price: 130,
     oldPrice: 149.7,
     rating: 5,
   },
   {
     name: "Crosoft Xbox Elite",
-    image: "/products/xbox-elite.jpg",
+    image: r6,
     price: null,
     rating: 4,
   },
   {
     name: "iPad (10th generation)",
-    image: "/products/ipad.jpg",
+    image: r7,
     price: 29.9,
     rating: 3,
   },
   {
     name: "Google Nest Mini",
-    image: "/products/nest-mini.jpg",
+    image: r8,
     price: 42,
     rating: 5,
   },
   {
     name: "Google Nest Audio",
-    image: "/products/nest-audio.jpg",
+    image: r9,
     price: 99,
     rating: 3.5,
   },
@@ -170,7 +179,7 @@ function CategorySidebar() {
     <aside className="border-b lg:border-b-0 lg:border-r ">
       <div
         className="flex min-h-[458px] flex-col items-center bg-neutral-950 bg-cover bg-bottom px-4 pt-12 text-center text-white"
-        style={{ backgroundImage: "url(/banners/vr.jpg)" }}
+        style={{ backgroundImage: `url(${r1})` }}
       >
         <h2 className="text-4xl font-bold">Virtual Reality</h2>
 
@@ -205,7 +214,7 @@ function CategorySidebar() {
 // Main Component
 export default function CategoryShowcase() {
   return (
-    <section className="mb-20 bg-neutral-100 px-20 py-10">
+    <section className="mb-20 bg-neutmb-20 bg-neutral-100 px-3 py-6 sm:px-5 sm:py-8 md:px-8 lg:px-10 xl:px-14 2xl:px-16 min-[1560px]:mx-auto min-[1560px]:max-w-[1920px] min-[2560px]:px-12ral-100 px-2 py-10 min-[2560px]:mx-auto min-[1560px]:max-w-[1920px] mx-auto ">
       <div className="mb-6 text-center">
         <h1 className="text-4xl font-bold">Recently Launched</h1>
       </div>

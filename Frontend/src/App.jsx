@@ -8,6 +8,7 @@ import HeroBanner from "./components/Carousel";
 import Advantages from "./components/Advantages";
 import DealsSection from "./components/Deals";
 import CategoryShowcase from "./components/RecentlyLaunched";
+import PopularBrands from "./components/Brands";
 import MegaMarket from "./components/Elementor";
 
 const App = () => {
@@ -32,7 +33,7 @@ const App = () => {
       <Advantages />
       <DealsSection />
       <CategoryShowcase />
-      Popular
+      <PopularBrands />
       <MegaMarket />
     </div>
   );
