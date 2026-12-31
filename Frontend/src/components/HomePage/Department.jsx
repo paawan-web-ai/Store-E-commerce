@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import { NavLink } from "react-router-dom";
 const Department = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showMore, setShowMore] = useState(false);
@@ -93,9 +93,17 @@ const Department = () => {
               <a href="/" className="transition hover:text-teal-600">
                 Home
               </a>
-              <a href="/shop" className="transition hover:text-teal-600">
+              <NavLink
+                to="/shop"
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-teal-500 font-semibold"
+                    : "text-black transition hover:text-teal-600"
+                }
+              >
                 Shop
-              </a>
+              </NavLink>
+
               <a href="/story" className="transition hover:text-teal-600">
                 Our Story
               </a>

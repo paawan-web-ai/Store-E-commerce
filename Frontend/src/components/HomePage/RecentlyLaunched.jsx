@@ -8,20 +8,23 @@ import r7 from "../../assets/images/recently launched/r7.jpg";
 import r8 from "../../assets/images/recently launched/r8.jpg";
 import r9 from "../../assets/images/recently launched/r9.jpg";
 const products = [
-  { name: "HomePod", image: r2, price: 299, rating: 5 },
+  { id: "homepod", name: "HomePod", image: r2, price: 299, rating: 5 },
   {
+    id: "jbl-go-2",
     name: "JBL Go 2",
     image: r3,
     price: 38.48,
     rating: 5,
   },
   {
+    id: "ns-apmwh2",
     name: "NS-APMWH2",
     image: r4,
     price: 120,
     rating: 5,
   },
   {
+    id: "fujifilm-instax-link-wide",
     name: "Fujifilm INSTAX LINK WIDE",
     image: deal2,
     price: 130,
@@ -29,24 +32,28 @@ const products = [
     rating: 5,
   },
   {
+    id: "crosoft-xbox-elite",
     name: "Crosoft Xbox Elite",
     image: r6,
     price: null,
     rating: 4,
   },
   {
+    id: "ipad-10th-generation",
     name: "iPad (10th generation)",
     image: r7,
     price: 29.9,
     rating: 3,
   },
   {
+    id: "google-nest-mini",
     name: "Google Nest Mini",
     image: r8,
     price: 42,
     rating: 5,
   },
   {
+    id: "google-nest-audio",
     name: "Google Nest Audio",
     image: r9,
     price: 99,
@@ -83,11 +90,11 @@ const actions = [
 ];
 
 // Icon Component
-function Icon({ icon, className = "h-5 w-5" }) {
+function Icon({ icon, fill = "none", className = "h-5 w-5" }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
+      fill={fill}
       stroke="currentColor"
       strokeWidth="1.8"
       strokeLinecap="round"
@@ -119,18 +126,58 @@ function Stars({ rating }) {
 }
 
 // Product Actions
-function ProductActions() {
+function ProductActions({
+  isFavorite,
+  onToggleFavorite,
+  isCompared,
+  onToggleCompare,
+}) {
   return (
     <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center gap-2 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
       {actions.map((action) => (
         <button
           key={action.name}
           type="button"
-          title={action.name}
-          aria-label={action.name}
-          className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-md transition hover:bg-teal-700 hover:text-white"
+          onClick={() => {
+            if (action.name === "Add to wishlist") onToggleFavorite();
+            if (action.name === "Compare") onToggleCompare();
+          }}
+          title={
+            action.name === "Add to wishlist" && isFavorite
+              ? "Remove from wishlist"
+              : action.name === "Compare" && isCompared
+                ? "Remove from comparison"
+                : action.name
+          }
+          aria-label={
+            action.name === "Add to wishlist" && isFavorite
+              ? "Remove from wishlist"
+              : action.name === "Compare" && isCompared
+                ? "Remove from comparison"
+                : action.name
+          }
+          aria-pressed={
+            action.name === "Add to wishlist"
+              ? isFavorite
+              : action.name === "Compare"
+                ? isCompared
+                : undefined
+          }
+          className={`grid h-10 w-10 place-items-center rounded-full bg-white shadow-md transition ${
+            (action.name === "Add to wishlist" && isFavorite) ||
+            (action.name === "Compare" && isCompared)
+              ? "text-teal-700"
+              : "hover:bg-teal-700 hover:text-white"
+          }`}
         >
-          <Icon icon={action.icon} />
+          <Icon
+            icon={action.icon}
+            fill={
+              action.name === "Add to wishlist" && isFavorite
+                ? "currentColor"
+                : "none"
+            }
+          />
         </button>
       ))}
     </div>
@@ -138,7 +185,13 @@ function ProductActions() {
 }
 
 // Product Card
-function ProductCard({ product }) {
+function ProductCard({
+  product,
+  isFavorite,
+  onToggleFavorite,
+  isCompared,
+  onToggleCompare,
+}) {
   return (
     <article className="group flex flex-col bg-white p-5">
       <div className="relative flex min-h-60 flex-1 items-center justify-center">
@@ -149,7 +202,12 @@ function ProductCard({ product }) {
           className="max-h-56 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
 
-        <ProductActions />
+        <ProductActions
+          isFavorite={isFavorite}
+          onToggleFavorite={onToggleFavorite}
+          isCompared={isCompared}
+          onToggleCompare={onToggleCompare}
+        />
       </div>
 
       <h3 className="mb-2 mt-6 text-lg font-medium text-black">
@@ -212,7 +270,12 @@ function CategorySidebar() {
 }
 
 // Main Component
-export default function CategoryShowcase() {
+export default function CategoryShowcase({
+  favorites = [],
+  onToggleFavorite = () => {},
+  comparisons = [],
+  onToggleCompare = () => {},
+}) {
   return (
     <section className="mb-20 bg-neutmb-20 bg-neutral-100 px-3 py-6 sm:px-5 sm:py-8 md:px-8 lg:px-10 xl:px-14 2xl:px-16 min-[1560px]:mx-auto min-[1560px]:max-w-[1920px] min-[2560px]:px-12ral-100 px-2 py-10 min-[2560px]:mx-auto min-[1560px]:max-w-[1920px] mx-auto ">
       <div className="mb-6 text-center">
@@ -224,7 +287,14 @@ export default function CategoryShowcase() {
 
         <div className="grid grid-cols-2 gap-px bg-gray-200 md:grid-cols-4">
           {products.map((product) => (
-            <ProductCard key={product.name} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              isFavorite={favorites.some((favorite) => favorite.id === product.id)}
+              onToggleFavorite={() => onToggleFavorite(product)}
+              isCompared={comparisons.some((item) => item.id === product.id)}
+              onToggleCompare={() => onToggleCompare(product)}
+            />
           ))}
         </div>
       </div>

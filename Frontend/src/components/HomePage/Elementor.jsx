@@ -10,18 +10,21 @@ import a3 from "../../assets/images/a3.jpg";
 
 const products = [
   {
+    id: "google-nest-audio",
     name: "Google Nest Audio",
     image: popular5,
     price: 99,
     rating: 3.5,
   },
   {
+    id: "nest-x-yale-smart-lock",
     name: "Nest X Yale Smart Lock",
     image: popular3,
     price: 279,
     rating: 3,
   },
   {
+    id: 2,
     name: "Ring Stick Up Cam Battery",
     image: popular2,
     price: 130,
@@ -29,18 +32,21 @@ const products = [
     oldPrice: 159.99,
   },
   {
+    id: 1,
     name: "Ring Wi-Fi Video Doorbell",
     image: a1,
     price: 2770,
     rating: 5,
   },
   {
+    id: "tesla-universal-wall-connector",
     name: "Tesla – Universal Wall Connector",
     image: a6,
     price: 2770,
     rating: 5,
   },
   {
+    id: 5,
     name: "iPhone 14",
     image: a5,
     price: 450,
@@ -48,6 +54,7 @@ const products = [
     maxPrice: 650,
   },
   {
+    id: 4,
     name: "Arlo Spotlight Camera Security",
     image: a4,
     price: 2500,
@@ -55,6 +62,7 @@ const products = [
     oldPrice: 2770,
   },
   {
+    id: 3,
     name: "Apple iPhone 15 Pro Max 256GB",
     image: a3,
     price: 1345,
@@ -104,7 +112,13 @@ function Stars({ rating }) {
 }
 
 // Product Card Component
-function ProductCard({ product }) {
+function ProductCard({
+  product,
+  isFavorite,
+  onToggleFavorite,
+  isCompared,
+  onToggleCompare,
+}) {
   return (
     <article className="group flex flex-col bg-white p-5 min-[2560px]:p-10 min-[3840px]:p-14">
       {/* Product Image */}
@@ -122,13 +136,45 @@ function ProductCard({ product }) {
             <button
               key={action.name}
               type="button"
-              aria-label={action.name}
-              title={action.name}
-              className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition hover:bg-teal-700 hover:text-white"
+              onClick={() => {
+                if (action.name === "Add to wishlist") onToggleFavorite();
+                if (action.name === "Compare") onToggleCompare();
+              }}
+              aria-label={
+                action.name === "Add to wishlist" && isFavorite
+                  ? "Remove from wishlist"
+                  : action.name === "Compare" && isCompared
+                    ? "Remove from comparison"
+                    : action.name
+              }
+              aria-pressed={
+                action.name === "Add to wishlist"
+                  ? isFavorite
+                  : action.name === "Compare"
+                    ? isCompared
+                    : undefined
+              }
+              title={
+                action.name === "Add to wishlist" && isFavorite
+                  ? "Remove from wishlist"
+                  : action.name === "Compare" && isCompared
+                    ? "Remove from comparison"
+                    : action.name
+              }
+              className={`grid h-11 w-11 place-items-center rounded-full bg-white shadow-md transition ${
+                (action.name === "Add to wishlist" && isFavorite) ||
+                (action.name === "Compare" && isCompared)
+                  ? "text-teal-700"
+                  : "hover:bg-teal-700 hover:text-white"
+              }`}
             >
               <svg
                 viewBox="0 0 24 24"
-                fill="none"
+                fill={
+                  action.name === "Add to wishlist" && isFavorite
+                    ? "currentColor"
+                    : "none"
+                }
                 stroke="currentColor"
                 strokeWidth="1.8"
                 strokeLinecap="round"
@@ -166,7 +212,12 @@ function ProductCard({ product }) {
 }
 
 // Main Component
-export default function MegaMarket() {
+export default function MegaMarket({
+  favorites = [],
+  onToggleFavorite = () => {},
+  comparisons = [],
+  onToggleCompare = () => {},
+}) {
   return (
     <section className="mx-auto w-full max-w-[1900px] min-[3840px]:max-w-[1600px] bg-white px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 min-[2560px]:px-32 min-[3840px]:px-40">
       <h2 className="mb-12 text-center text-3xl font-semibold text-black md:text-4xl min-[1560px]:mb-16 min-[2560px]:text-6xl min-[3840px]:mb-20 min-[3840px]:text-7xl">
@@ -177,7 +228,14 @@ export default function MegaMarket() {
         {/* Products */}
         <div className="grid grid-cols-2 gap-px border border-gray-200 bg-gray-200 md:grid-cols-4">
           {products.map((product) => (
-            <ProductCard key={product.name} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              isFavorite={favorites.some((favorite) => favorite.id === product.id)}
+              onToggleFavorite={() => onToggleFavorite(product)}
+              isCompared={comparisons.some((item) => item.id === product.id)}
+              onToggleCompare={() => onToggleCompare(product)}
+            />
           ))}
         </div>
 

@@ -114,6 +114,8 @@ function ProductCard({
   maxPrice,
   isFavorite,
   onToggleFavorite,
+  isCompared,
+  onToggleCompare,
 }) {
   return (
     <article className="group w-[75%] shrink-0 snap-start sm:w-80 [@media(min-width:2560px)]:w-[min(15vw,560px)]">
@@ -130,29 +132,45 @@ function ProductCard({
             <button
               key={label}
               type="button"
-              onClick={
-                label === "Add to wishlist" ? onToggleFavorite : undefined
-              }
+              onClick={() => {
+                if (label === "Add to wishlist") onToggleFavorite();
+                if (label === "Compare") onToggleCompare();
+              }}
               aria-label={
                 label === "Add to wishlist" && isFavorite
                   ? "Remove from wishlist"
-                  : label
+                  : label === "Compare" && isCompared
+                    ? "Remove from comparison"
+                    : label
               }
-              aria-pressed={label === "Add to wishlist" ? isFavorite : undefined}
+              aria-pressed={
+                label === "Add to wishlist"
+                  ? isFavorite
+                  : label === "Compare"
+                    ? isCompared
+                    : undefined
+              }
               title={
                 label === "Add to wishlist" && isFavorite
                   ? "Remove from wishlist"
-                  : label
+                  : label === "Compare" && isCompared
+                    ? "Remove from comparison"
+                    : label
               }
               className={`grid h-12 w-12 place-items-center rounded-full bg-white shadow-md transition ${
-                label === "Add to wishlist" && isFavorite
+                (label === "Add to wishlist" && isFavorite) ||
+                (label === "Compare" && isCompared)
                   ? "text-teal-700 hover:bg-white hover:text-teal-700"
                   : "hover:bg-teal-700 hover:text-white"
               }`}
             >
               <Icon
                 d={d}
-                fill={label === "Add to wishlist" && isFavorite ? "currentColor" : "none"}
+                fill={
+                  label === "Add to wishlist" && isFavorite
+                    ? "currentColor"
+                    : "none"
+                }
               />
             </button>
           ))}
@@ -183,6 +201,8 @@ function ProductCard({
 export default function NewArrivals({
   favorites = [],
   onToggleFavorite = () => {},
+  comparisons = [],
+  onToggleCompare = () => {},
 }) {
   const track = useRef(null);
 
@@ -234,7 +254,7 @@ export default function NewArrivals({
 
   return (
     <section className="mb-10 bg-white px-15 py-8 min-[1700px]:px-[20vw] min-[2000px]:py-16">
-      <h2 className="mb-12 text-center text-3xl font-bold text-black md:text-4xl [@media(min-width:2560px)]:mb-16 [@media(min-width:2560px)]:text-6xl">
+      <h2 className="mb-12 text-center text-2xl font-bold text-black md:text-3xl [@media(min-width:2560px)]:mb-16 [@media(min-width:2560px)]:text-3xl">
         New Arrival Products
       </h2>
 
@@ -258,6 +278,8 @@ export default function NewArrivals({
               {...p}
               isFavorite={favorites.some((favorite) => favorite.id === p.id)}
               onToggleFavorite={() => onToggleFavorite(p)}
+              isCompared={comparisons.some((item) => item.id === p.id)}
+              onToggleCompare={() => onToggleCompare(p)}
             />
           ))}
         </div>

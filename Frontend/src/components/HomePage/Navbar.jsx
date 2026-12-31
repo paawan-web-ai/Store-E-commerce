@@ -3,20 +3,35 @@ import React, { useState } from "react";
 const money = (amount) =>
   amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
+const Navbar = ({
+  favorites = [],
+  onRemoveFavorite = () => {},
+  comparisons = [],
+  onRemoveComparison = () => {},
+}) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
+  const [isComparisonOpen, setIsComparisonOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const openFavorites = () => {
     setIsMenuOpen(false);
     setIsCartOpen(false);
+    setIsComparisonOpen(false);
     setIsFavoritesOpen(true);
+  };
+
+  const openComparison = () => {
+    setIsMenuOpen(false);
+    setIsCartOpen(false);
+    setIsFavoritesOpen(false);
+    setIsComparisonOpen(true);
   };
 
   const openCart = () => {
     setIsMenuOpen(false);
     setIsFavoritesOpen(false);
+    setIsComparisonOpen(false);
     setIsCartOpen(true);
   };
 
@@ -110,9 +125,11 @@ const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
               onClick={
                 item.label === "Favourites"
                   ? openFavorites
-                  : item.label === "My Cart"
-                    ? openCart
-                    : undefined
+                  : item.label === "Comparison"
+                    ? openComparison
+                    : item.label === "My Cart"
+                      ? openCart
+                      : undefined
               }
               className="hidden cursor-pointer flex-col items-center gap-1 text-gray-700 transition hover:text-teal-600 md:flex"
             >
@@ -121,6 +138,11 @@ const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
                 {item.label === "Favourites" && favorites.length > 0 && (
                   <span className="absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-600 px-1 text-[10px] font-bold text-white">
                     {favorites.length}
+                  </span>
+                )}
+                {item.label === "Comparison" && comparisons.length > 0 && (
+                  <span className="absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-600 px-1 text-[10px] font-bold text-white">
+                    {comparisons.length}
                   </span>
                 )}
               </span>
@@ -225,9 +247,11 @@ const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
                 onClick={
                   item.label === "Favourites"
                     ? openFavorites
-                    : item.label === "My Cart"
-                      ? openCart
-                      : undefined
+                    : item.label === "Comparison"
+                      ? openComparison
+                      : item.label === "My Cart"
+                        ? openCart
+                        : undefined
                 }
                 className="flex cursor-pointer items-center gap-4 text-gray-700 transition hover:text-teal-600"
               >
@@ -278,6 +302,83 @@ const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
         </div>
       </aside>
 
+      {/* Comparison Sidebar */}
+      {isComparisonOpen && (
+        <div
+          onClick={() => setIsComparisonOpen(false)}
+          className="fixed inset-0 z-[60] bg-black/50"
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed right-0 top-0 z-[70] flex h-screen w-[85%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out ${
+          isComparisonOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-label="Comparison"
+        aria-hidden={!isComparisonOpen}
+      >
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-5">
+          <h2 className="text-lg font-bold text-gray-800">Comparison</h2>
+          <button
+            onClick={() => setIsComparisonOpen(false)}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200"
+            aria-label="Close comparison"
+          >
+            <i className="ri-close-line text-2xl"></i>
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-5">
+          {comparisons.length === 0 ? (
+            <p className="text-sm text-gray-500">
+              Products you compare will appear here.
+            </p>
+          ) : (
+            <ul className="space-y-4">
+              {comparisons.map((product) => (
+                <li
+                  key={product.id}
+                  className="flex gap-3 border-b border-gray-100 pb-4"
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="h-20 w-20 shrink-0 rounded-lg object-contain"
+                  />
+                  <div className="min-w-0 flex-1">
+                    {product.category && (
+                      <p className="text-xs text-gray-500">
+                        {product.category}
+                      </p>
+                    )}
+                    <h3 className="line-clamp-2 text-sm font-medium text-gray-800">
+                      {product.name}
+                    </h3>
+                    <p className="text-sm font-semibold text-gray-800">
+                      {product.oldPrice != null && (
+                        <del className="mr-1 font-normal text-gray-400">
+                          {money(product.oldPrice)}
+                        </del>
+                      )}
+                      {product.price != null && money(product.price)}
+                      {product.maxPrice != null &&
+                        ` – ${money(product.maxPrice)}`}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveComparison(product)}
+                    className="self-start text-gray-400 transition hover:text-red-600"
+                    aria-label={`Remove ${product.name} from comparison`}
+                  >
+                    <i className="ri-close-line text-xl"></i>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </aside>
+
       {/* Favorites Sidebar */}
       {isFavoritesOpen && (
         <div
@@ -321,7 +422,11 @@ const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
                     className="h-20 w-20 shrink-0 rounded-lg object-contain"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-gray-500">{product.category}</p>
+                    {product.category && (
+                      <p className="text-xs text-gray-500">
+                        {product.category}
+                      </p>
+                    )}
                     <h3 className="line-clamp-2 text-sm font-medium text-gray-800">
                       {product.name}
                     </h3>
@@ -333,13 +438,14 @@ const Navbar = ({ favorites = [], onRemoveFavorite = () => {} }) => {
                       ★★★★★
                     </div>
                     <p className="text-sm font-semibold text-gray-800">
-                      {product.oldPrice && (
+                      {product.oldPrice != null && (
                         <del className="mr-1 font-normal text-gray-400">
                           {money(product.oldPrice)}
                         </del>
                       )}
-                      {money(product.price)}
-                      {product.maxPrice && ` – ${money(product.maxPrice)}`}
+                      {product.price != null && money(product.price)}
+                      {product.maxPrice != null &&
+                        ` – ${money(product.maxPrice)}`}
                     </p>
                   </div>
                   <button

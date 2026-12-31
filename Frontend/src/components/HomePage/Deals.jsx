@@ -6,6 +6,7 @@ import deal2 from "../../assets/images/deal2.jpg";
 
 const deals = [
   {
+    id: "fujifilm-instax-link-wide",
     name: "Fujifilm INSTAX LINK WIDE",
     image: deal2,
     oldPrice: 149.7,
@@ -15,6 +16,7 @@ const deals = [
     endsAt: "2027-10-22T00:00:00",
   },
   {
+    id: 2,
     name: "Ring Stick Up Cam Battery",
     image: a2,
     oldPrice: 159.99,
@@ -24,6 +26,7 @@ const deals = [
     endsAt: "2027-02-27T00:00:00",
   },
   {
+    id: "homepod",
     name: "HomePod",
     image: deal2,
     oldPrice: 299,
@@ -33,6 +36,7 @@ const deals = [
     endsAt: "2027-03-15T00:00:00",
   },
   {
+    id: "jbl-go-2",
     name: "JBL Go 2",
     image: a3,
     oldPrice: 38.48,
@@ -59,11 +63,11 @@ const actions = [
 ];
 
 // Icon Component
-function Icon({ icon, className = "h-5 w-5" }) {
+function Icon({ icon, fill = "none", className = "h-5 w-5" }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
+      fill={fill}
       stroke="currentColor"
       strokeWidth="1.8"
       strokeLinecap="round"
@@ -125,18 +129,58 @@ function Countdown({ endsAt }) {
 }
 
 // Product Actions Component
-function ProductActions() {
+function ProductActions({
+  isFavorite,
+  onToggleFavorite,
+  isCompared,
+  onToggleCompare,
+}) {
   return (
     <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center gap-3 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 ">
       {actions.map((action) => (
         <button
           key={action.name}
           type="button"
-          aria-label={action.name}
-          title={action.name}
-          className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-md transition hover:bg-teal-700 hover:text-white"
+          onClick={() => {
+            if (action.name === "Add to wishlist") onToggleFavorite();
+            if (action.name === "Compare") onToggleCompare();
+          }}
+          aria-label={
+            action.name === "Add to wishlist" && isFavorite
+              ? "Remove from wishlist"
+              : action.name === "Compare" && isCompared
+                ? "Remove from comparison"
+                : action.name
+          }
+          aria-pressed={
+            action.name === "Add to wishlist"
+              ? isFavorite
+              : action.name === "Compare"
+                ? isCompared
+                : undefined
+          }
+          title={
+            action.name === "Add to wishlist" && isFavorite
+              ? "Remove from wishlist"
+              : action.name === "Compare" && isCompared
+                ? "Remove from comparison"
+                : action.name
+          }
+          className={`grid h-12 w-12 place-items-center rounded-full bg-white shadow-md transition ${
+            (action.name === "Add to wishlist" && isFavorite) ||
+            (action.name === "Compare" && isCompared)
+              ? "text-teal-700"
+              : "hover:bg-teal-700 hover:text-white"
+          }`}
         >
-          <Icon icon={action.icon} />
+          <Icon
+            icon={action.icon}
+            fill={
+              action.name === "Add to wishlist" && isFavorite
+                ? "currentColor"
+                : "none"
+            }
+          />
         </button>
       ))}
     </div>
@@ -144,7 +188,13 @@ function ProductActions() {
 }
 
 // Deal Card Component
-function DealCard({ deal }) {
+function DealCard({
+  deal,
+  isFavorite,
+  onToggleFavorite,
+  isCompared,
+  onToggleCompare,
+}) {
   const { name, image, oldPrice, price, available, sold, endsAt } = deal;
 
   const total = sold + available;
@@ -164,7 +214,12 @@ function DealCard({ deal }) {
           className="max-h-full max-w-full object-contain"
         />
 
-        <ProductActions />
+        <ProductActions
+          isFavorite={isFavorite}
+          onToggleFavorite={onToggleFavorite}
+          isCompared={isCompared}
+          onToggleCompare={onToggleCompare}
+        />
       </div>
 
       <h3 className="mt-6 text-lg font-medium">{name}</h3>
@@ -195,7 +250,12 @@ function DealCard({ deal }) {
 }
 
 // Deals Slider Component
-function DealsOfTheDay() {
+function DealsOfTheDay({
+  favorites,
+  onToggleFavorite,
+  comparisons,
+  onToggleCompare,
+}) {
   const [start, setStart] = useState(0);
 
   function previousDeal() {
@@ -216,7 +276,14 @@ function DealsOfTheDay() {
 
       <div className="relative grid gap-6 sm:grid-cols-2">
         {visibleDeals.map((deal) => (
-          <DealCard key={deal.name} deal={deal} />
+          <DealCard
+            key={deal.id}
+            deal={deal}
+            isFavorite={favorites.some((favorite) => favorite.id === deal.id)}
+            onToggleFavorite={() => onToggleFavorite(deal)}
+            isCompared={comparisons.some((item) => item.id === deal.id)}
+            onToggleCompare={() => onToggleCompare(deal)}
+          />
         ))}
 
         <button
@@ -280,10 +347,20 @@ function HeadphonesBanner() {
 }
 
 // Main Deals Section
-export default function DealsSection() {
+export default function DealsSection({
+  favorites = [],
+  onToggleFavorite = () => {},
+  comparisons = [],
+  onToggleCompare = () => {},
+}) {
   return (
     <section className="mx-auto grid w-full max-w-screen-2xl gap-6 p-4 xl:grid-cols-2 mb-20 px-2 2xl:max-w-[1920px] 2xl:gap-10 2xl:px-24 [@media(min-width:2560px)]:max-w-[1920px] [@media(min-width:2560px)]:gap-12 [@media(min-width:43560px)]:px-32">
-      <DealsOfTheDay />
+      <DealsOfTheDay
+        favorites={favorites}
+        onToggleFavorite={onToggleFavorite}
+        comparisons={comparisons}
+        onToggleCompare={onToggleCompare}
+      />
 
       <div className="grid gap-6 sm:grid-cols-2">
         <HeadphonesBanner />
